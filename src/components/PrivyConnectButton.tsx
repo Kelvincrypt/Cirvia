@@ -1,5 +1,5 @@
 /**
- * Privy-powered connect / account button for FlowPay.
+ * Privy-powered connect / account button for Cirvia.
  * Replaces ConnectKitButton throughout the app shell.
  */
 import { useEffect, useState } from 'react'

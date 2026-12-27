@@ -20,7 +20,7 @@ const STATUS_STYLES: Record<HistoryRecord['status'], { bg: string; text: string;
   failed: { bg: 'rgba(186,43,76,0.1)', text: 'var(--danger)', label: 'Failed' },
 }
 
-const FILTERS: Array<HistoryRecord['type'] | 'all'> = ['all', 'schedule', 'remittance', 'split']
+const FILTERS: Array<HistoryRecord['type'] | 'all'> = ['all', 'schedule', 'split']
 
 export default function TxHistory() {
   const [filter, setFilter] = useState<HistoryRecord['type'] | 'all'>('all')
@@ -57,7 +57,7 @@ export default function TxHistory() {
           <Clock className="mx-auto mb-3 size-10 opacity-30" style={{ color: 'var(--ink)' }} />
           <p className="text-sm font-medium" style={{ color: 'var(--muted)' }}>No transactions yet</p>
           <p className="mt-1 text-xs" style={{ color: 'var(--subtle)' }}>
-            Scheduled transfers, remittances, and splits appear here.
+            Scheduled transfers and splits appear here.
           </p>
         </motion.div>
       ) : (
@@ -96,11 +96,6 @@ export default function TxHistory() {
                     <div className="mt-0.5 flex items-center gap-2 text-xs" style={{ color: 'var(--muted)' }}>
                       {h.recipient && (
                         <span className="mono">{formatAddress(h.recipient)}</span>
-                      )}
-                      {h.corridorCode && (
-                        <span className="flex items-center gap-1">
-                          <Globe className="size-3" /> {h.corridorCode}
-                        </span>
                       )}
                       <span className="ml-auto tabular-nums font-semibold" style={{ color: 'var(--ink)' }}>
                         {h.amount} USDC

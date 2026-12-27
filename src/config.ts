@@ -1,5 +1,5 @@
 /**
- * wagmi configuration — FlowPay on Arc Mainnet
+ * wagmi configuration — Cirvia on Arc Mainnet
  * Uses @privy-io/wagmi's createConfig so Privy wallets are available as wagmi connectors.
  * Built with Arc Studio — https://studio.arc.io
  */

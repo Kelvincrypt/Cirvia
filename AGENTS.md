@@ -1,8 +1,8 @@
-# FlowPay
+# Cirvia
 
 > Built with Arc Studio — USDC payment infrastructure on Arc Mainnet
 
-FlowPay is a full-featured USDC payment web app built on Arc Mainnet (chain 5042) where USDC is the native gas token. It provides scheduled recurring transfers, cross-border remittances with FX preview, split payments, QR code generation, contacts management, and transaction history.
+Cirvia (formerly FlowPay) is a USDC agent and payments web app built on Arc Mainnet (chain 5042) where USDC is the native gas token. It provides scheduled recurring transfers, an AI agent tab (rule-based, no external model) with approval gates, an accountability log, spending limits and a support inbox, split payments, QR code generation, contacts management, and transaction history.
 
 ---
 
@@ -29,7 +29,7 @@ FlowPay is a full-featured USDC payment web app built on Arc Mainnet (chain 5042
 - `src/App.tsx` — Landing gate + 7-tab navigation shell
 - `src/components/LandingPage.tsx` — Marketing landing with comparison table + "How it works"
 - `src/components/ScheduledTransfers.tsx` — Recurring payments via `createSchedule` / `executeSchedule`
-- `src/components/Remittances.tsx` — Cross-border USDC sends via `sendRemittance`, live FX preview
+- `src/components/AgentChat.tsx` / `AgentActivity.tsx` — Agent chat and accountability view; logic in `src/lib/agent.ts`, storage in `src/lib/agentStore.ts` (localStorage keys `cirvia:agent:*`). The Remit tab was removed; `sendRemittance` still exists on the contract
 - `src/components/TxHistory.tsx` — Filterable transaction history from localStorage
 - `src/components/Contacts.tsx` — Saved wallet address book
 - `src/components/QRPayment.tsx` — QR code generator for receive flows

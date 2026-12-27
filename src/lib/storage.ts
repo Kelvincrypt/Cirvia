@@ -1,5 +1,5 @@
 /**
- * Local storage hooks for FlowPay
+ * Local storage hooks for Cirvia
  */
 
 export interface Contact {

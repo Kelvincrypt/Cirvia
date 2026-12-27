@@ -1,5 +1,5 @@
 /**
- * Shared design tokens and helpers for FlowPay.
+ * Shared design tokens and helpers for Cirvia.
  * Surfaces read CSS variables from src/index.css so they follow the light/dark theme.
  */
 import type React from 'react'

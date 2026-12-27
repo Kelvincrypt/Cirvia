@@ -26,7 +26,7 @@ export default class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, info: ErrorInfo): void {
-    console.error('FlowPay UI error:', error, info.componentStack)
+    console.error('Cirvia UI error:', error, info.componentStack)
   }
 
   render(): ReactNode {

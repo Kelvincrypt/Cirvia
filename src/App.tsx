@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Calendar, Globe, Clock, Users, QrCode, BookUser, UserCircle } from 'lucide-react'
+import { Bot, Calendar, Clock, Users, QrCode, BookUser, UserCircle } from 'lucide-react'
 import { useAccount } from 'wagmi'
 import PrivyConnectButton from './components/PrivyConnectButton'
 
 import LandingPage from './components/LandingPage'
 import ScheduledTransfers from './components/ScheduledTransfers'
-import Remittances from './components/Remittances'
+import AgentChat from './components/AgentChat'
 import TxHistory from './components/TxHistory'
 import Contacts from './components/Contacts'
 import QRPayment from './components/QRPayment'
@@ -21,8 +21,8 @@ import { springs } from './lib/design'
 const THEME_KEY = 'flowpay:theme'
 
 const TABS = [
+  { id: 'agent', label: 'Agent', Icon: Bot },
   { id: 'schedule', label: 'Schedule', Icon: Calendar },
-  { id: 'remit', label: 'Remit', Icon: Globe },
   { id: 'history', label: 'History', Icon: Clock },
   { id: 'contacts', label: 'Contacts', Icon: BookUser },
   { id: 'qr', label: 'QR', Icon: QrCode },
@@ -37,7 +37,7 @@ const spectral = 'linear-gradient(90deg, #336F59, #4aa883, #A9DCC4)'
 export default function App() {
   const { isConnected } = useAccount()
   const [landed, setLanded] = useState(false)
-  const [activeTab, setActiveTab] = useState<TabId>('schedule')
+  const [activeTab, setActiveTab] = useState<TabId>('agent')
   const [darkMode, setDarkMode] = useState(() => {
     try { return localStorage.getItem(THEME_KEY) === 'dark' } catch { return false }
   })
@@ -109,8 +109,8 @@ export default function App() {
             transition={springs.gentle}
           >
             <ErrorBoundary resetKey={activeTab}>
+              {activeTab === 'agent' && <AgentChat />}
               {activeTab === 'schedule' && <ScheduledTransfers />}
-              {activeTab === 'remit' && <Remittances />}
               {activeTab === 'history' && <TxHistory />}
               {activeTab === 'contacts' && <Contacts />}
               {activeTab === 'qr' && <QRPayment />}

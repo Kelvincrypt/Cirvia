@@ -43,7 +43,7 @@ function parseOnchainError(e: unknown): string {
   if (msg.includes('user rejected') || msg.includes('user denied') || msg.includes('rejected the request')) {
     return 'Transaction cancelled.'
   }
-  if (msg.includes('enforcedpause') || msg.includes('paused')) return 'FlowPay is paused right now.'
+  if (msg.includes('enforcedpause') || msg.includes('paused')) return 'Cirvia is paused right now.'
   if (msg.includes('schedulenotdue')) return 'This payment is not due yet.'
   if (msg.includes('allowance')) return 'Approve USDC first, then try again.'
   if (msg.includes('insufficient')) return 'Not enough USDC (or gas) in your wallet.'
@@ -279,7 +279,7 @@ function ScheduleCard({ s, address, wrongChain, onChanged }: CardProps) {
       {!stale && needsApproval && (
         <p className="mt-2 text-xs" style={{ color: 'var(--subtle)' }}>
           {s.frequency === FREQUENCY.ONCE
-            ? 'Approve this payment once so FlowPay can send it when you tap Pay.'
+            ? 'Approve this payment once so Cirvia can send it when you tap Pay.'
             : `Approves up to ${APPROVAL_PERIODS.toString()} payments so you do not have to approve every time.`}
         </p>
       )}

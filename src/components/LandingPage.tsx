@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import {
-  ArrowRight, Calendar, Globe, Clock, Users, QrCode, Wallet, Shield,
+  ArrowRight, Calendar, Bot, Clock, Users, QrCode, Wallet, Shield,
   Check, X, ChevronRight,
 } from 'lucide-react'
 import PrivyConnectButton from './PrivyConnectButton'
@@ -16,14 +16,14 @@ const features = [
     desc: 'Set up recurring payments for rent, school fees, or subscriptions. Never miss a payment.',
   },
   {
-    icon: Globe,
-    title: 'Cross-border Remittances',
-    desc: 'Send USDC globally with live FX previews. NGN, GHS, KES, PHP, MXN, INR corridors.',
+    icon: Bot,
+    title: 'AI Agent',
+    desc: 'Tell the agent what to do. It checks balances, builds spending reports and sets up payments, and waits for your approval before anything is signed.',
   },
   {
     icon: Clock,
     title: 'Transaction History',
-    desc: 'Full audit trail of every transfer, schedule, and remittance in one place.',
+    desc: 'Full audit trail of every transfer, schedule, and agent action in one place.',
   },
   {
     icon: Users,
@@ -45,16 +45,16 @@ const features = [
 const comparisonRows = [
   { feature: 'Stable fees (no ETH gas)', flowpay: true, bank: false, crypto: false },
   { feature: 'Recurring USDC schedules', flowpay: true, bank: true, crypto: false },
-  { feature: 'Cross-border via smart contract', flowpay: true, bank: false, crypto: true },
+  { feature: 'Agent actions approved and logged', flowpay: true, bank: false, crypto: false },
   { feature: 'Sub-second finality', flowpay: true, bank: false, crypto: false },
   { feature: 'No KYC for sending', flowpay: true, bank: false, crypto: true },
   { feature: 'Fully self-custodial', flowpay: true, bank: false, crypto: true },
 ]
 
 const steps = [
-  { n: '01', title: 'Connect your wallet', desc: 'Link any Web3 wallet. FlowPay runs on Arc Mainnet where USDC is the gas token.' },
-  { n: '02', title: 'Approve USDC', desc: 'Grant the FlowPay contract permission to move USDC on your behalf.' },
-  { n: '03', title: 'Schedule or send', desc: 'Create a recurring schedule or fire off a remittance. The contract handles execution.' },
+  { n: '01', title: 'Connect your wallet', desc: 'Link any Web3 wallet. Cirvia runs on Arc Mainnet where USDC is the gas token.' },
+  { n: '02', title: 'Approve USDC', desc: 'Grant the Cirvia contract permission to move USDC on your behalf.' },
+  { n: '03', title: 'Schedule or send', desc: 'Ask the agent or use the tabs to create a recurring schedule. The contract handles execution.' },
 ]
 
 interface Props {
@@ -126,8 +126,9 @@ export default function LandingPage({ onEnter }: Props) {
             className="mx-auto mb-10 max-w-xl text-pretty text-lg leading-relaxed"
             style={{ color: 'var(--muted)' }}
           >
-            Arcflowpays is effortless USDC payments on Arc. Schedule transfers, move money
-            across borders, and split bills seamlessly. All on your terms.
+            Cirvia is an agent platform for USDC on Arc. Tell it to check balances,
+            schedule payments and organise support, with every action approved and
+            recorded. All on your terms.
           </p>
 
           <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
@@ -260,7 +261,7 @@ export default function LandingPage({ onEnter }: Props) {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
         >
-          FlowPay vs. alternatives
+          Cirvia vs. alternatives
         </motion.h2>
         <motion.div
           className="overflow-hidden rounded-3xl"
@@ -272,8 +273,8 @@ export default function LandingPage({ onEnter }: Props) {
           {/* header */}
           <div className="grid grid-cols-4 border-b px-5 py-4" style={{ borderColor: 'var(--border)' }}>
             <div className="text-xs font-semibold" style={{ color: 'var(--muted)' }}>Feature</div>
-            {['FlowPay', 'Bank wire', 'Crypto'].map((h) => (
-              <div key={h} className="text-center text-xs font-semibold" style={{ color: h === 'FlowPay' ? 'var(--accent)' : 'var(--muted)' }}>
+            {['Cirvia', 'Bank wire', 'Crypto'].map((h) => (
+              <div key={h} className="text-center text-xs font-semibold" style={{ color: h === 'Cirvia' ? 'var(--accent)' : 'var(--muted)' }}>
                 {h}
               </div>
             ))}
@@ -321,7 +322,7 @@ export default function LandingPage({ onEnter }: Props) {
             </div>
             <div className="display text-2xl font-bold" style={{ color: 'var(--ink)' }}>Kelvin</div>
             <p className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>
-              Building Arcflowpays: payments that flow, on Arc.
+              Building Cirvia: payments that flow, on Arc.
             </p>
           </div>
           <a
@@ -360,7 +361,7 @@ export default function LandingPage({ onEnter }: Props) {
             className="inline-flex items-center gap-2 rounded-2xl px-8 py-3.5 text-sm font-semibold text-white transition-all hover:scale-[1.02] active:scale-[0.98]"
             style={{ background: 'var(--accent)' }}
           >
-            Open FlowPay <ArrowRight className="size-4" />
+            Open Cirvia <ArrowRight className="size-4" />
           </button>
         </motion.div>
       </section>

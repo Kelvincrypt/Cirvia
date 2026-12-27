@@ -1,5 +1,5 @@
 /**
- * Privy configuration for FlowPay.
+ * Privy configuration for Cirvia.
  *
  * Set VITE_PRIVY_APP_ID in .env to your Privy App ID from https://dashboard.privy.io
  * The app still works without it (falls back to ConnectKit / injected wallet), but the

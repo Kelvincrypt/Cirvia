@@ -1,6 +1,6 @@
-# Arcflowpays Documentation
+# Cirvia Documentation
 
-Arcflowpays (called **FlowPay** in the code and the smart contract) is a non-custodial USDC payments app on Arc Mainnet. This document covers how to use the app, how the smart contract behaves, how to run and deploy the project, and what to do when something goes wrong.
+Cirvia (called **FlowPay** in the smart contract and some code names) is a non-custodial USDC payments app on Arc Mainnet. This document covers how to use the app, how the smart contract behaves, how to run and deploy the project, and what to do when something goes wrong.
 
 - Live app: https://arcflowpays.vercel.app
 - Source: https://github.com/Kelvincrypt/Arcflowpays
@@ -45,7 +45,7 @@ Arcflowpays (called **FlowPay** in the code and the smart contract) is a non-cus
 
 ### Why Arc
 
-Arc is Circle's blockchain where **USDC is the native gas token**. You pay fees in the same dollar you are sending, so there is no second token to buy. Arcflowpays runs on **Arc Mainnet (chain ID 5042)**.
+Arc is Circle's blockchain where **USDC is the native gas token**. You pay fees in the same dollar you are sending, so there is no second token to buy. Cirvia runs on **Arc Mainnet (chain ID 5042)**.
 
 ### Design principles
 
@@ -135,7 +135,7 @@ Save addresses with nicknames and copy them quickly. Contacts are stored in your
 
 ### 3.5 QR
 
-Generates a QR code and link from your wallet address, with an optional amount and label. You can copy the link or download the QR image (`flowpay-qr.png`).
+Generates a QR code and link from your wallet address, with an optional amount and label. You can copy the link or download the QR image (`cirvia-qr.png`).
 
 ### 3.6 Split
 
@@ -513,7 +513,7 @@ Mainnet transactions involve real funds and cannot be undone. Test on a small am
 | **Pay now** is greyed out | The schedule is not due yet | Wait until the date on the card. |
 | **Approve USDC** keeps appearing | Allowance is lower than the payment | Approve again. Repeating schedules approve 12 payments at a time. |
 | Payment fails after approving | Not enough USDC, or USDC blocklisted an address | Check the balance. Cancel the schedule if the recipient cannot receive USDC. |
-| "Paylith/FlowPay is paused right now" | The owner paused the contract | Wait. You can still cancel schedules. |
+| "Cirvia is paused right now" | The owner paused the contract | Wait. You can still cancel schedules. |
 | Card says **Not saved onchain** | Created before the contract update, so it has no onchain ID | Remove it and create it again. |
 | Schedules or history disappeared | Browser data was cleared or you changed devices | They are stored only in the browser. Onchain schedules still exist. |
 | Blank screen | A runtime error | Use **Try again** or **Reload app**. If it persists, report it with a screenshot. |

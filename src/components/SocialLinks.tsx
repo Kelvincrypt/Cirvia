@@ -18,7 +18,7 @@ const GitHubMark = () => (
 const linkClass =
   'inline-flex size-11 items-center justify-center rounded-full transition-all hover:scale-105 active:scale-95'
 
-/** GitHub and X links for the FlowPay project. */
+/** GitHub and X links for the Cirvia project. */
 export default function SocialLinks() {
   const style = {
     color: 'var(--ink)',
@@ -29,10 +29,10 @@ export default function SocialLinks() {
   } as const
   return (
     <div className="flex items-center gap-2.5">
-      <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="FlowPay on GitHub" title="GitHub" className={linkClass} style={style}>
+      <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="Cirvia on GitHub" title="GitHub" className={linkClass} style={style}>
         <GitHubMark />
       </a>
-      <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label="FlowPay on X" title="X" className={linkClass} style={style}>
+      <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label="Cirvia on X" title="X" className={linkClass} style={style}>
         <XIcon />
       </a>
     </div>

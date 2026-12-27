@@ -50,7 +50,7 @@ export default function Profile({ darkMode, onToggleDark }: Props) {
     <div className="space-y-4">
       <div>
         <h2 className="display text-xl font-bold" style={{ color: 'var(--ink)' }}>Profile</h2>
-        <p className="mt-0.5 text-xs" style={{ color: 'var(--muted)' }}>Your FlowPay account</p>
+        <p className="mt-0.5 text-xs" style={{ color: 'var(--muted)' }}>Your Cirvia account</p>
       </div>
 
       {!address ? (
@@ -154,7 +154,7 @@ export default function Profile({ darkMode, onToggleDark }: Props) {
               <div className="flex items-center gap-3">
                 <Shield className="size-5" style={{ color: 'var(--muted)' }} />
                 <div>
-                  <p className="text-sm font-medium" style={{ color: 'var(--ink)' }}>FlowPay contract</p>
+                  <p className="text-sm font-medium" style={{ color: 'var(--ink)' }}>Cirvia contract</p>
                   <p className="mono text-xs" style={{ color: 'var(--muted)' }}>{formatAddress(FLOWPAY_ADDRESS)}</p>
                 </div>
               </div>

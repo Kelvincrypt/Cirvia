@@ -137,7 +137,7 @@ export default function QRPayment() {
             </button>
             <a
               href={qrValue ? `https://api.qrserver.com/v1/create-qr-code/?data=${encodeURIComponent(qrValue)}&size=400x400&margin=16` : '#'}
-              download="flowpay-qr.png"
+              download="cirvia-qr.png"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-semibold transition-all hover:scale-[1.01] active:scale-[0.99]"

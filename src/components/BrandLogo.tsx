@@ -1,10 +1,10 @@
 /**
- * Arcflowpays brand mark: rounded green tile with a flowing arc, plus the wordmark.
+ * Cirvia brand mark: rounded green tile with a flowing arc, plus the wordmark.
  * Wordmark colors follow the theme (Arc / pays use the ink color, "flow" uses the brand green).
  */
 export function BrandMark({ className = 'size-9' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 100 100" className={className} role="img" aria-label="Arcflowpays logo" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 100 100" className={className} role="img" aria-label="Cirvia logo" xmlns="http://www.w3.org/2000/svg">
       <rect width="100" height="100" rx="26" fill="#336F59" />
       <path
         d="M25 63 C 28 38, 66 30, 77 57"
@@ -41,7 +41,7 @@ export default function BrandLogo({ markClass = 'size-9', textClass = 'text-xl',
       <BrandMark className={`${markClass} shrink-0`} />
       <div className="leading-none">
         <div className={`display font-bold ${textClass}`} style={{ color: 'var(--ink)' }}>
-          Arc<span style={{ color: 'var(--brand-green)' }}>flow</span>pays
+          Cir<span style={{ color: 'var(--brand-green)' }}>via</span>
         </div>
         {tagline && (
           <div className="mt-1 text-[11px] font-medium tracking-wide" style={{ color: 'var(--muted)' }}>
